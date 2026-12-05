@@ -62,7 +62,15 @@ h1{font-family:var(--serif);font-weight:400;font-style:italic;font-size:clamp(2.
 .resposta{margin-top:18px;text-align:center;font-family:var(--serif);font-style:italic;font-size:1.25rem;color:var(--ouro);min-height:2.6em}
 .chuva{position:fixed;bottom:-40px;z-index:3;pointer-events:none;animation:sobe linear forwards}
 @keyframes sobe{to{transform:translateY(-115vh) rotate(25deg);opacity:0}}
+.polaroide{display:block;width:min(230px,70vw);margin:4px auto 14px;padding:10px 10px 12px;background:var(--creme);border-radius:3px;
+  box-shadow:0 10px 30px rgba(0,0,0,.45);transform:rotate(-2.5deg);color:#3a2230;font-family:var(--serif);font-style:italic;font-size:1rem}
+.polaroide[hidden]{display:none}
+.polaroide img{display:block;width:100%;aspect-ratio:1;object-fit:cover;object-position:center 20%;background:#ddd}
+.polaroide figcaption{margin-top:8px}
+.polaroide.entra{animation:revela .9s ease both}
+@keyframes revela{from{opacity:0;transform:rotate(-8deg) translateY(16px) scale(.94)}to{opacity:1;transform:rotate(-2.5deg)}}
 @media (prefers-reduced-motion:reduce){
+  .polaroide.entra{animation:none}
   .cometa{display:none}.estrela::before{animation:none}.mapa.pronto .coracao{animation:none;stroke-dashoffset:0}.carta.aberta{animation:none}
 }
 </style>
@@ -83,6 +91,7 @@ h1{font-family:var(--serif);font-weight:400;font-style:italic;font-size:clamp(2.
   </div>
 
   <div class="painel" aria-live="polite">
+    <figure class="polaroide" id="foto" hidden><img id="fimg" alt=""><figcaption>Faby 🤍</figcaption></figure>
     <h2 id="ptitulo"></h2>
     <p id="ptexto">Cada estrela guarda uma coisa que eu amo em você.</p>
     <div class="contagem" id="contagem">0 de 6 estrelas acesas</div>
@@ -104,13 +113,16 @@ h1{font-family:var(--serif);font-weight:400;font-style:italic;font-size:clamp(2.
 <script>
 const NOME = "Faby"; // troque se quiser um apelido carinhoso
 const ESTRELAS = [
-  {x:30,y:18,t:"O seu sorriso",m:"Seu sorriso é a primeira coisa que me desarma. Basta ele aparecer e o meu dia inteiro muda de cor."},
-  {x:70,y:18,t:"Os seus olhos",m:"Seus olhos têm um jeito de me olhar que eu guardaria em qualquer lugar. Neles eu me sinto em casa."},
-  {x:50,y:32,t:"O seu cabelo",m:"Seu cabelo é lindo demais. Eu amo quando ele cai no seu rosto e você nem percebe o quanto isso é bonito."},
+  {x:30,y:18,f:"f1",t:"O seu sorriso",m:"Seu sorriso é a primeira coisa que me desarma. Basta ele aparecer e o meu dia inteiro muda de cor."},
+  {x:70,y:18,f:"f3",t:"Os seus olhos",m:"Seus olhos têm um jeito de me olhar que eu guardaria em qualquer lugar. Neles eu me sinto em casa."},
+  {x:50,y:32,f:"f2",t:"O seu cabelo",m:"Seu cabelo é lindo demais. Eu amo quando ele cai no seu rosto e você nem percebe o quanto isso é bonito."},
   {x:12,y:42,t:"O nosso começo",m:"Nosso primeiro encontro foi diferente de tudo e, por isso mesmo, inesquecível. Eu volto nele sempre que quero lembrar por que é você."},
   {x:88,y:42,t:"O seu cheirinho",m:"Sinto falta do seu cheirinho, principalmente quando você está dormindo pertinho de mim."},
   {x:50,y:88,t:"Dormir agarradinho",m:"A minha maior saudade: dormir agarradinho com você, ouvir você respirar e sentir que está tudo bem."}
 ];
+// fotos: ficam na pasta "fotos", ao lado deste arquivo
+const FOTOS = {f1:"fotos/sorriso.jpg", f2:"fotos/cabelo.jpg", f3:"fotos/olhos.jpg"};
+const fig = document.getElementById("foto"), fimg = document.getElementById("fimg");
 const mapa = document.getElementById('mapa'), ptitulo = document.getElementById('ptitulo'),
       ptexto = document.getElementById('ptexto'), contagem = document.getElementById('contagem'),
       carta = document.getElementById('carta');
@@ -146,6 +158,7 @@ ESTRELAS.forEach((e, n) => {
     const nova = !b.classList.contains('acesa');
     b.classList.add('acesa');
     ptitulo.textContent = e.t;
+    if (e.f){ fimg.src = FOTOS[e.f]; fig.hidden = false; fig.classList.remove('entra'); void fig.offsetWidth; fig.classList.add('entra'); } else { fig.hidden = true; }
     if (nova){ acesas++; contagem.textContent = acesas + ' de 6 estrelas acesas'; }
     await digita(ptexto, e.m);
     if (acesas === 6 && !mapa.classList.contains('pronto')) fim();
