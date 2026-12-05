@@ -1,145 +1,209 @@
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Bom dia ☀️</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>Para a Faby</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;1,400;1,600&family=Nunito:wght@400;600&display=swap" rel="stylesheet">
 <style>
-* { box-sizing: border-box; margin: 0; padding: 0; }
-
-body {
-    min-height: 100vh;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 20px;
-    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-    background: linear-gradient(160deg, #ffe29f 0%, #ffa99f 50%, #ff719a 100%);
-    overflow: hidden;
+:root{
+  --noite:#14102e; --ameixa:#2b1b4d; --rosa:#ff8fab; --ouro:#ffd9a0; --creme:#fff3ea; --nevoa:#b9a9d6;
+  --serif:'Fraunces',Georgia,'Times New Roman',serif; --sans:'Nunito',system-ui,'Segoe UI',Arial,sans-serif;
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
 }
-
-.card {
-    position: relative;
-    z-index: 2;
-    width: 100%;
-    max-width: 420px;
-    padding: 35px 25px;
-    text-align: center;
-    background: rgba(255, 255, 255, 0.85);
-    border-radius: 24px;
-    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.18);
-    animation: aparecer 0.8s ease;
-}
-
-.sol {
-    font-size: 4rem;
-    display: inline-block;
-    animation: girar 12s linear infinite;
-}
-
-h1 {
-    margin: 10px 0 5px;
-    color: #d6336c;
-    font-size: 1.9rem;
-}
-
-.mensagem {
-    margin: 18px 0 25px;
-    min-height: 90px;
-    color: #4a4a4a;
-    font-size: 1.1rem;
-    line-height: 1.6;
-}
-
-button {
-    padding: 14px 28px;
-    border: none;
-    border-radius: 50px;
-    background: #d6336c;
-    color: #fff;
-    font-size: 1rem;
-    font-weight: 700;
-    cursor: pointer;
-    box-shadow: 0 6px 16px rgba(214, 51, 108, 0.4);
-    transition: transform 0.2s;
-}
-button:active { transform: scale(0.95); }
-
-.coracao {
-    position: fixed;
-    bottom: -40px;
-    z-index: 1;
-    pointer-events: none;
-    animation: subir linear forwards;
-}
-
-@keyframes subir {
-    to { transform: translateY(-110vh) rotate(25deg); opacity: 0; }
-}
-@keyframes girar {
-    to { transform: rotate(360deg); }
-}
-@keyframes aparecer {
-    from { opacity: 0; transform: translateY(20px); }
-    to { opacity: 1; transform: translateY(0); }
+html{color-scheme:dark;scroll-padding-top:env(safe-area-inset-top,0px);height:100%}
+*,*::before,*::after{box-sizing:inherit;margin:0;padding:0}
+body{min-height:100%;background:radial-gradient(120% 90% at 50% 0%,var(--ameixa) 0%,var(--noite) 60%,#0a0820 100%);
+  color:var(--creme);font-family:var(--sans);overflow-x:hidden}
+#ceu{position:fixed;inset:0;width:100%;height:100%;z-index:0}
+.cometa{position:fixed;top:12%;left:-10%;width:120px;height:2px;z-index:1;pointer-events:none;
+  background:linear-gradient(90deg,transparent,var(--ouro));border-radius:2px;opacity:0;transform:rotate(18deg);
+  animation:cruza 2.4s ease-out 1.2s 1 forwards}
+@keyframes cruza{0%{opacity:0;transform:translate(0,0) rotate(18deg)}15%{opacity:1}100%{opacity:0;transform:translate(120vw,40vh) rotate(18deg)}}
+main{position:relative;z-index:2;max-width:560px;margin:0 auto;padding:36px 20px 80px;text-align:center}
+h1{font-family:var(--serif);font-weight:400;font-style:italic;font-size:clamp(2.6rem,11vw,4rem);line-height:1.05;color:var(--creme)}
+.sub{margin:14px auto 0;max-width:30ch;color:var(--nevoa);font-size:1.05rem;line-height:1.55}
+.mapa{position:relative;width:min(92vw,440px);aspect-ratio:1;margin:18px auto 0}
+.mapa svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.rastro{fill:none;stroke:var(--nevoa);stroke-width:.35;stroke-dasharray:1.2 1.6;opacity:.35}
+.coracao{fill:rgba(255,143,171,.10);stroke:var(--rosa);stroke-width:.7;stroke-linejoin:round;
+  stroke-dasharray:1;stroke-dashoffset:1;opacity:0;transition:opacity .4s}
+.mapa.pronto .coracao{opacity:1;animation:desenha 2.6s ease forwards, bate 1.6s ease-in-out 2.8s infinite;transform-origin:50% 55%}
+@keyframes desenha{to{stroke-dashoffset:0}}
+@keyframes bate{0%,100%{transform:scale(1)}50%{transform:scale(1.03)}}
+.estrela{position:absolute;width:56px;height:56px;margin:-28px 0 0 -28px;border:0;background:none;cursor:pointer;
+  display:grid;place-items:center;color:var(--ouro);-webkit-tap-highlight-color:transparent}
+.estrela::before{content:"";width:14px;height:14px;border-radius:50%;background:var(--ouro);
+  box-shadow:0 0 0 0 rgba(255,217,160,.55);animation:convida 2.2s ease-out infinite;transition:transform .3s,background .3s,box-shadow .3s}
+.estrela:nth-child(3n)::before{animation-delay:.7s}.estrela:nth-child(3n+1)::before{animation-delay:1.3s}
+@keyframes convida{0%{box-shadow:0 0 0 0 rgba(255,217,160,.55)}100%{box-shadow:0 0 0 22px rgba(255,217,160,0)}}
+.estrela.acesa::before{background:var(--rosa);transform:scale(1.5);animation:none;box-shadow:0 0 18px 6px rgba(255,143,171,.6)}
+.estrela.atual::before{transform:scale(1.9)}
+.estrela:focus-visible{outline:2px solid var(--creme);outline-offset:-6px;border-radius:50%}
+.estrela span{position:absolute;top:100%;left:50%;transform:translateX(-50%);margin-top:-6px;font-size:.78rem;color:var(--nevoa);
+  white-space:nowrap;opacity:0;transition:opacity .4s}
+.estrela.acesa span{opacity:1}
+.painel{min-height:170px;margin:6px auto 0;max-width:46ch}
+.painel h2{font-family:var(--serif);font-style:italic;font-weight:600;font-size:1.5rem;color:var(--rosa);min-height:1.9rem}
+.painel p{margin-top:10px;font-family:var(--serif);font-size:1.18rem;line-height:1.65;color:var(--creme);min-height:5.2em}
+.contagem{margin-top:6px;font-size:.9rem;color:var(--nevoa)}
+.carta{display:none;margin:44px auto 0;max-width:46ch;text-align:left;padding:28px 24px;border-radius:18px;
+  background:rgba(43,27,77,.72);border:1px solid rgba(255,143,171,.35);backdrop-filter:blur(6px)}
+.carta.aberta{display:block;animation:surge 1.2s ease both;box-shadow:0 0 60px rgba(255,143,171,.22),inset 0 0 40px rgba(255,143,171,.06)}
+@keyframes surge{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+.carta h2{font-family:var(--serif);font-style:italic;font-weight:400;font-size:1.9rem;margin-bottom:14px}
+.carta p{font-family:var(--serif);font-size:1.1rem;line-height:1.75;margin-bottom:14px;color:var(--creme)}
+.carta .assina{font-style:italic;color:var(--ouro);margin:0}
+.btn{display:block;margin:22px auto 0;padding:15px 30px;border:0;border-radius:999px;background:var(--rosa);color:#2a0f24;
+  font:600 1.05rem var(--sans);cursor:pointer;transition:transform .15s}
+.btn:active{transform:scale(.96)}.btn:focus-visible{outline:2px solid var(--creme);outline-offset:3px}
+.resposta{margin-top:18px;text-align:center;font-family:var(--serif);font-style:italic;font-size:1.25rem;color:var(--ouro);min-height:2.6em}
+.chuva{position:fixed;bottom:-40px;z-index:3;pointer-events:none;animation:sobe linear forwards}
+@keyframes sobe{to{transform:translateY(-115vh) rotate(25deg);opacity:0}}
+@media (prefers-reduced-motion:reduce){
+  .cometa{display:none}.estrela::before{animation:none}.mapa.pronto .coracao{animation:none;stroke-dashoffset:0}.carta.aberta{animation:none}
 }
 </style>
 </head>
 <body>
+<canvas id="ceu" aria-hidden="true"></canvas>
+<div class="cometa" aria-hidden="true"></div>
 
-<div class="card">
-    <div class="sol">☀️</div>
-    <h1 id="titulo"></h1>
-    <p class="mensagem" id="mensagem">Toque no botão, tenho uma mensagem para você 💌</p>
-    <button onclick="novaMensagem()">Ver mensagem 💕</button>
-</div>
+<main>
+  <h1 id="titulo">Faby,</h1>
+  <p class="sub">Eu fiz um céu inteiro só pra você. Toque nas estrelas.</p>
+
+  <div class="mapa" id="mapa">
+    <svg viewBox="0 0 100 100" aria-hidden="true">
+      <path class="rastro" d="M30 18 L50 32 L70 18 M12 42 L30 18 M88 42 L70 18 M12 42 L50 88 L88 42"/>
+      <path class="coracao" pathLength="1" d="M50 88 L12 42 L30 18 L50 32 L70 18 L88 42 Z"/>
+    </svg>
+  </div>
+
+  <div class="painel" aria-live="polite">
+    <h2 id="ptitulo"></h2>
+    <p id="ptexto">Cada estrela guarda uma coisa que eu amo em você.</p>
+    <div class="contagem" id="contagem">0 de 6 estrelas acesas</div>
+  </div>
+
+  <section class="carta" id="carta">
+    <h2 id="carta-titulo">Faby,</h2>
+    <p>Eu sei que a gente está brigado, e é justamente agora que eu sinto o tamanho do que você é para mim.</p>
+    <p>Sinto falta do seu sorriso, que ilumina tudo por onde passa. Do seu cabelo lindo, dos seus olhos que me olham como se enxergassem a minha alma. E do seu cheirinho, quando você dorme agarradinha comigo e o mundo inteiro fica em silêncio.</p>
+    <p>Me desculpa pelo que eu errei. Orgulho nenhum vale uma noite longe de você. Quero te ouvir de coração aberto e cuidar de você do jeito que você merece.</p>
+    <p>Desde aquele nosso primeiro encontro, tão diferente e tão nosso, eu soube que você era a minha pessoa. Eu escolheria você de novo, em todos os dias e em todas as noites.</p>
+    <p>Volta para os meus braços, meu amor. Eu te amo, Faby. Muito, muito.</p>
+    <p class="assina">Pra sempre seu. 🌙</p>
+    <button class="btn" id="btn">Posso te abraçar? 🤍</button>
+    <div class="resposta" id="resposta"></div>
+  </section>
+</main>
 
 <script>
-// ===== PERSONALIZE AQUI =====
-const NOME = "Faby";   // troque pelo nome dela, ex: "Maria"
-
-const MENSAGENS = [
-    "Que o seu dia seja leve e cheio de coisas boas. Estou pensando em você desde que acordei. 💛",
-    "Acordar sabendo que você existe já deixa o meu dia melhor. Tenha um dia maravilhoso! 💕",
-    "Que seu dia comece tão lindo quanto você. Te amo muito! 🌷",
-    "Já tomou café? Então vai lá conquistar o mundo, que o seu fã número 1 está torcendo por você. ❤️",
-    "Você é a minha primeira lembrança de manhã e o meu melhor pensamento do dia. 🌻",
-    "Que hoje tudo dê certo para você. E se não der, eu estou aqui. 🤗"
+const NOME = "Faby"; // troque se quiser um apelido carinhoso
+const ESTRELAS = [
+  {x:30,y:18,t:"O seu sorriso",m:"Seu sorriso é a primeira coisa que me desarma. Basta ele aparecer e o meu dia inteiro muda de cor."},
+  {x:70,y:18,t:"Os seus olhos",m:"Seus olhos têm um jeito de me olhar que eu guardaria em qualquer lugar. Neles eu me sinto em casa."},
+  {x:50,y:32,t:"O seu cabelo",m:"Seu cabelo é lindo demais. Eu amo quando ele cai no seu rosto e você nem percebe o quanto isso é bonito."},
+  {x:12,y:42,t:"O nosso começo",m:"Nosso primeiro encontro foi diferente de tudo e, por isso mesmo, inesquecível. Eu volto nele sempre que quero lembrar por que é você."},
+  {x:88,y:42,t:"O seu cheirinho",m:"Sinto falta do seu cheirinho, principalmente quando você está dormindo pertinho de mim."},
+  {x:50,y:88,t:"Dormir agarradinho",m:"A minha maior saudade: dormir agarradinho com você, ouvir você respirar e sentir que está tudo bem."}
 ];
+const mapa = document.getElementById('mapa'), ptitulo = document.getElementById('ptitulo'),
+      ptexto = document.getElementById('ptexto'), contagem = document.getElementById('contagem'),
+      carta = document.getElementById('carta');
+const reduz = matchMedia('(prefers-reduced-motion: reduce)').matches;
+document.getElementById('titulo').textContent = NOME + ",";
+document.getElementById('carta-titulo').textContent = NOME + ",";
 
-let ultima = -1;
+let acesas = 0, token = 0, atual = null;
 
-function saudacao() {
-    const h = new Date().getHours();
-    if (h < 12) return "Bom dia";
-    if (h < 18) return "Boa tarde";
-    return "Boa noite";
+function digita(el, texto){
+  const meu = ++token;
+  if (reduz){ el.textContent = texto; return Promise.resolve(); }
+  el.textContent = "";
+  return new Promise(ok => {
+    let i = 0;
+    (function passo(){
+      if (meu !== token) return ok();
+      el.textContent = texto.slice(0, ++i);
+      if (i < texto.length) setTimeout(passo, 22); else ok();
+    })();
+  });
 }
 
-function novaMensagem() {
-    let i;
-    do { i = Math.floor(Math.random() * MENSAGENS.length); } while (i === ultima);
-    ultima = i;
-    document.getElementById('mensagem').textContent = MENSAGENS[i];
-    chuvaDeCoracoes();
+ESTRELAS.forEach((e, n) => {
+  const b = document.createElement('button');
+  b.className = 'estrela';
+  b.style.left = e.x + '%'; b.style.top = e.y + '%';
+  b.setAttribute('aria-label', 'Estrela: ' + e.t);
+  b.innerHTML = '<span>' + e.t + '</span>';
+  b.onclick = async () => {
+    if (atual) atual.classList.remove('atual');
+    atual = b; b.classList.add('atual');
+    const nova = !b.classList.contains('acesa');
+    b.classList.add('acesa');
+    ptitulo.textContent = e.t;
+    if (nova){ acesas++; contagem.textContent = acesas + ' de 6 estrelas acesas'; }
+    await digita(ptexto, e.m);
+    if (acesas === 6 && !mapa.classList.contains('pronto')) fim();
+  };
+  mapa.appendChild(b);
+});
+
+function fim(){
+  mapa.classList.add('pronto');
+  contagem.textContent = 'Todas as estrelas acesas 💗';
+  setTimeout(() => {
+    carta.classList.add('aberta');
+    carta.scrollIntoView({behavior: reduz ? 'auto' : 'smooth', block:'start'});
+  }, reduz ? 100 : 2400);
 }
 
-function chuvaDeCoracoes() {
-    const emojis = ["❤️", "💕", "💖", "💗", "🌷"];
-    for (let n = 0; n < 18; n++) {
-        const c = document.createElement('div');
-        c.className = 'coracao';
-        c.textContent = emojis[Math.floor(Math.random() * emojis.length)];
-        c.style.left = Math.random() * 100 + 'vw';
-        c.style.fontSize = (18 + Math.random() * 22) + 'px';
-        c.style.animationDuration = (3 + Math.random() * 3) + 's';
-        c.style.animationDelay = (Math.random() * 0.8) + 's';
-        document.body.appendChild(c);
-        setTimeout(() => c.remove(), 7000);
-    }
+document.getElementById('btn').onclick = () => {
+  document.getElementById('resposta').textContent = "Vem cá. O meu abraço já está te esperando. Me chama quando quiser, meu amor. 🤍";
+  chuva();
+};
+
+function chuva(){
+  if (reduz) return;
+  const em = ["❤️","💕","💖","✨","🌙"];
+  for (let n = 0; n < 24; n++){
+    const c = document.createElement('div');
+    c.className = 'chuva';
+    c.textContent = em[Math.floor(Math.random()*em.length)];
+    c.style.left = Math.random()*100 + 'vw';
+    c.style.fontSize = (18 + Math.random()*22) + 'px';
+    c.style.animationDuration = (3.5 + Math.random()*3) + 's';
+    c.style.animationDelay = (Math.random()*0.9) + 's';
+    document.body.appendChild(c);
+    setTimeout(() => c.remove(), 8000);
+  }
 }
 
-document.getElementById('titulo').textContent = `${saudacao()}, ${NOME}!`;
+// céu estrelado de fundo
+const cv = document.getElementById('ceu'), cx = cv.getContext('2d');
+let pts = [];
+function medida(){
+  cv.width = innerWidth; cv.height = innerHeight;
+  pts = Array.from({length: Math.round(innerWidth*innerHeight/6500)}, () => ({
+    x: Math.random()*cv.width, y: Math.random()*cv.height, r: Math.random()*1.3+.3, f: Math.random()*6.28, v: Math.random()*.02+.005
+  }));
+}
+function quadro(){
+  cx.clearRect(0,0,cv.width,cv.height);
+  for (const p of pts){
+    p.f += p.v;
+    cx.globalAlpha = .35 + .65*Math.abs(Math.sin(p.f));
+    cx.fillStyle = '#fff3ea';
+    cx.beginPath(); cx.arc(p.x,p.y,p.r,0,6.28); cx.fill();
+  }
+  if (!reduz) requestAnimationFrame(quadro);
+}
+addEventListener('resize', medida);
+medida(); quadro();
 </script>
 </body>
 </html>
